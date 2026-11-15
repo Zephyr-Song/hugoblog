@@ -1,0 +1,14 @@
+{{- /*
+  跨语言取页面：返回中文站（默认语言）的文章列表。
+  英文站 contentDir 与中文内容完全隔离，页面本身没有英文版本，
+  所以英文首页 / 列表页直接引用中文站的页面对象来生成列表，
+  正文仍跳转到中文 URL。
+  用法：{{ $pages := partial "zh_post_pages.html" . }}
+*/ -}}
+{{- $pages := slice -}}
+{{- range site.Sites -}}
+  {{- if eq .Language.Lang "zh" -}}
+    {{- $pages = where .RegularPages "Type" "in" (slice "posts") -}}
+  {{- end -}}
+{{- end -}}
+{{- return $pages -}}

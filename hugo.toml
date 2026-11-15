@@ -9,8 +9,10 @@ buildFuture = true
 
 [languages]
   [languages.zh]
+    contentDir = "content"
     title = "Zephyr's Blog"
     languageName = "中文"
+    languageCode = "zh-CN"
     weight = 1
 
     [languages.zh.params]
@@ -40,7 +42,48 @@ buildFuture = true
       url = "/search/"
       weight = 50
 
+  # ------------------------------------------------------------------
+  # 英文站：只做界面双语。contentDir 指向 content_en，与中文内容完全隔离，
+  # 因此中文文章的 URL（/posts/zh/xxx/）保持原样不变，不影响已有外链与 SEO。
+  # 英文站的文章列表从中文站跨站点读取（见 layouts/index.en.html），
+  # 正文本身仍是中文。
+  # ------------------------------------------------------------------
+  [languages.en]
+    contentDir = "content_en"
+    title = "Zephyr's Blog"
+    languageName = "English"
+    languageCode = "en-US"
+    weight = 2
+    # 英文站没有自己的文章，分类/标签页只会是空壳，直接不生成
+    disableKinds = ["taxonomy", "term"]
 
+    [languages.en.params]
+      languageAltTitle = "English"
+      description = "Zephyr's personal blog — notes on technology, books, and everyday life"
+
+      [languages.en.params.homeInfoParams]
+        Title = "Hi, I'm Zephyr 👋"
+        Content = """Born in Jingzhou, Hubei, and raised in Changsha, Hunan since the age of six. I'm now studying Computer Science at Xi'an Jiaotong-Liverpool University in Suzhou, and I like wandering around and exploring the world.
+
+In my spare time I play Go and Chinese chess, work out, get lost in novels and manga, and keep music running in the background while poking at new technology."""
+
+    [[languages.en.menu.main]]
+      identifier = "posts"
+      name = "Writing"
+      url = "/en/posts/"
+      weight = 10
+
+    [[languages.en.menu.main]]
+      identifier = "about"
+      name = "About"
+      url = "/en/about/"
+      weight = 40
+
+    [[languages.en.menu.main]]
+      identifier = "search"
+      name = "Search"
+      url = "/en/search/"
+      weight = 50
 
 
 # 启用资源处理
@@ -104,7 +147,9 @@ buildFuture = true
   [params.musicPlayer]
     enabled = true
 
-  disableLangToggle = true
+  # 中英双语：启用菜单内的语言切换器，并显示完整语言名（中文 / English）
+  disableLangToggle = false
+  displayFullLangName = true
 
   # 自定义 CSS
   [params.assets]

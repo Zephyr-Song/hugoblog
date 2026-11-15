@@ -1,0 +1,12 @@
+{{- /*
+  英文站搜索索引（/en/index.json）。
+  英文站没有自己的文章，复用中文站的页面数据，
+  这样英文界面的搜索页也能搜到中文文章。
+*/ -}}
+{{- $index := slice -}}
+{{- range partial "zh_post_pages.html" . -}}
+  {{- if and (not .Params.searchHidden) (ne .Layout `archives`) (ne .Layout `search`) -}}
+    {{- $index = $index | append (dict "title" .Title "content" .Plain "permalink" .Permalink "summary" .Summary) -}}
+  {{- end -}}
+{{- end -}}
+{{- $index | jsonify -}}
