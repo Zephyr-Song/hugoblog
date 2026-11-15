@@ -729,6 +729,13 @@
     var entries = main.querySelectorAll('.post-entry');
     if (entries.length <= limit) return;   /* 不超过 limit 篇就全显示 */
 
+    /* 折叠按钮文案跟随页面语言（英文站 /en/ 同样启用折叠） */
+    var isEnSite = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+    var moreLabel = isEnSite
+      ? ('Show all ' + entries.length + ' posts')
+      : ('展开全部 ' + entries.length + ' 篇');
+    var lessLabel = isEnSite ? 'Show less' : '收起';
+
     /* 收起点 = 第 limit 篇之后的所有节点（分隔线也在内） */
     var last = entries[limit - 1];
     var toMove = [];
@@ -757,7 +764,7 @@
     btn.setAttribute('aria-controls', 'zen-more-posts');
     btn.setAttribute('aria-expanded', 'false');
     btn.innerHTML =
-      '<span class="zen-more-label">展开全部 ' + entries.length + ' 篇</span>' +
+      '<span class="zen-more-label">' + moreLabel + '</span>' +
       '<svg class="zen-more-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
       'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       '<polyline points="6 9 12 15 18 9"/></svg>';
@@ -768,8 +775,8 @@
       btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
       btn.classList.toggle('is-open', willOpen);
       btn.querySelector('.zen-more-label').textContent = willOpen
-        ? '收起'
-        : ('展开全部 ' + entries.length + ' 篇');
+        ? lessLabel
+        : moreLabel;
       if (!willOpen) {
         /* 收起后页面变短，把视口带回第 3 篇位置，避免悬空 */
         var top = last.getBoundingClientRect().top + window.pageYOffset - 24;
@@ -781,12 +788,25 @@
   }
 
   /* ============ 启动 ============ */
+  /* ============ 语言切换器文案 ============ */
+  /* PaperMod 默认只显示语言代码缩写（En / Zh），中英切换不够直观，
+     这里改成「EN」和「中文」，按 aria-label 识别目标语言。 */
+  function localizeLangSwitch() {
+    var labels = { 'English': 'EN', '中文': '中文' };
+    var links = document.querySelectorAll('.lang-switch a');
+    for (var i = 0; i < links.length; i++) {
+      var key = links[i].getAttribute('aria-label') || '';
+      if (labels[key]) links[i].textContent = labels[key];
+    }
+  }
+
   function init() {
     decorateHero();
     decorateCards();
     decorateDividers();
     collapseHomeList();   /* 必须在分隔线插入之后，才能一起收进折叠区 */
     decorateSingle();
+    localizeLangSwitch();
   }
 
   if (document.readyState === 'loading') {
