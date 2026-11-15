@@ -797,6 +797,13 @@
     for (var i = 0; i < links.length; i++) {
       var key = links[i].getAttribute('aria-label') || '';
       if (labels[key]) links[i].textContent = labels[key];
+      /* 记住用户的语言选择：切到中文后在本次会话内不再被首访跳转带到英文站 */
+      links[i].addEventListener('click', function () {
+        try {
+          var target = this.getAttribute('aria-label');
+          sessionStorage.setItem('zen-lang-choice', target === '中文' ? 'zh' : 'en');
+        } catch (e) {}
+      });
     }
   }
 
