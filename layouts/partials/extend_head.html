@@ -1,2 +1,16 @@
 {{- /* 装饰图案叠加层：只加图案，不改 PaperMod 原样式 */ -}}
 <link rel="stylesheet" href="/css/zen-decor.css">
+
+{{- /* 首次访问根路径时默认进入英文站。
+       放在 head 内同步执行，避免先闪一下中文首页；
+       用户点过「中文」后本次会话不再跳转（标记写在 zen-art.js 里）。
+       URL 结构完全不变：中文仍占根路径，英文仍在 /en/。 */ -}}
+<script>
+  (function () {
+    if (location.pathname !== '/' && location.pathname !== '/index.html') return;
+    try {
+      if (sessionStorage.getItem('zen-lang-choice') === 'zh') return;
+    } catch (e) {}
+    location.replace('/en/');
+  })();
+</script>

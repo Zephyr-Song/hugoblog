@@ -63,7 +63,7 @@ buildFuture = true
 
       [languages.en.params.homeInfoParams]
         Title = "Hi, I'm Zephyr 👋"
-        Content = """Born in Jingzhou, Hubei, and raised in Changsha, Hunan since the age of six. I'm now studying Computer Science at Xi'an Jiaotong-Liverpool University in Suzhou, and I like wandering around and exploring the world.
+        Content = """I'm now studying Computer Science at Xi'an Jiaotong-Liverpool University in Suzhou, and I like wandering around and exploring the world.
 
 In my spare time I play Go and Chinese chess, work out, get lost in novels and manga, and keep music running in the background while poking at new technology."""
 
