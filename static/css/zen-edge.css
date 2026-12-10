@@ -1,0 +1,208 @@
+/*!
+ * zen-edge.css — 页面两侧的动态装饰
+ *
+ * 纯 CSS，无脚本依赖。构成：
+ *   .zen-edge-glow   两侧边缘的大半径柔光，缓慢呼吸
+ *   .zen-edge        两条极细的竖线（上下渐隐）
+ *   .zen-edge::after 沿竖线缓慢扫过的一段高光
+ *   .zen-edge-dot    沿竖线游走的两个小光点
+ *
+ * 约束：
+ *   - pointer-events: none，绝不拦截点击
+ *   - 窄屏（< 1100px）整体隐藏，避免挤压正文
+ *   - 尊重 prefers-reduced-motion
+ *   - 颜色直接写死，深浅主题各一套
+ */
+
+/* ---------- 边缘柔光 ----------
+   宽度锁死在正文外侧的空白区里，不会盖住文字；
+   渐变末端用同色 rgba(...,0) 而不是 transparent，避免灰边。 */
+.zen-edge-glow {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: calc((100vw - 800px) / 2);
+  max-width: 420px;
+  pointer-events: none;
+  z-index: 0;
+  animation: zenEdgeBreathe 12s ease-in-out infinite;
+}
+
+.zen-edge-glow--left {
+  left: 0;
+  background: radial-gradient(
+    ellipse 100% 45% at 0% 50%,
+    rgba(143, 179, 169, 0.5) 0%,
+    rgba(143, 179, 169, 0.2) 55%,
+    rgba(143, 179, 169, 0) 85%
+  );
+}
+
+.zen-edge-glow--right {
+  right: 0;
+  background: radial-gradient(
+    ellipse 100% 45% at 100% 50%,
+    rgba(143, 179, 169, 0.5) 0%,
+    rgba(143, 179, 169, 0.2) 55%,
+    rgba(143, 179, 169, 0) 85%
+  );
+  animation-delay: -6s;
+}
+
+[data-theme="dark"] .zen-edge-glow--left {
+  background: radial-gradient(
+    ellipse 100% 45% at 0% 50%,
+    rgba(143, 179, 169, 0.3) 0%,
+    rgba(143, 179, 169, 0.1) 55%,
+    rgba(143, 179, 169, 0) 85%
+  );
+}
+
+[data-theme="dark"] .zen-edge-glow--right {
+  background: radial-gradient(
+    ellipse 100% 45% at 100% 50%,
+    rgba(143, 179, 169, 0.3) 0%,
+    rgba(143, 179, 169, 0.1) 55%,
+    rgba(143, 179, 169, 0) 85%
+  );
+}
+
+@keyframes zenEdgeBreathe {
+  0%, 100% { opacity: 0.6; transform: translateY(-2.5%) scaleY(1); }
+  50%      { opacity: 1;   transform: translateY(2.5%) scaleY(1.08); }
+}
+
+/* ---------- 竖线 ---------- */
+.zen-edge {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+  background: linear-gradient(
+    to bottom,
+    rgba(110, 155, 143, 0) 0%,
+    rgba(110, 155, 143, 0.7) 16%,
+    rgba(110, 155, 143, 0.7) 84%,
+    rgba(110, 155, 143, 0) 100%
+  );
+}
+
+[data-theme="dark"] .zen-edge {
+  background: linear-gradient(
+    to bottom,
+    rgba(143, 179, 169, 0) 0%,
+    rgba(143, 179, 169, 0.45) 16%,
+    rgba(143, 179, 169, 0.45) 84%,
+    rgba(143, 179, 169, 0) 100%
+  );
+}
+
+.zen-edge--left { left: clamp(20px, 4.2vw, 72px); }
+/* 右侧底部抬高，让开右下角的音乐播放器 */
+.zen-edge--right { right: clamp(20px, 4.2vw, 72px); bottom: 132px; }
+
+/* 沿线扫过的高光 */
+.zen-edge::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  width: 3px;
+  height: 30vh;
+  background: linear-gradient(to bottom, rgba(111, 156, 143, 0), #6f9c8f, rgba(111, 156, 143, 0));
+  animation: zenEdgeSweep 16s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+[data-theme="dark"] .zen-edge::after {
+  background: linear-gradient(to bottom, rgba(168, 203, 191, 0), #a8cbbf, rgba(168, 203, 191, 0));
+}
+
+.zen-edge--right::after {
+  animation-duration: 21s;
+  animation-delay: -9s;
+}
+
+@keyframes zenEdgeSweep {
+  0%   { top: -30%; opacity: 0; }
+  12%  { opacity: 1; }
+  88%  { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* ---------- 光点 ---------- */
+.zen-edge-dot {
+  position: absolute;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: #6f9c8f;
+  box-shadow:
+    0 0 14px 5px rgba(143, 179, 169, 0.5),
+    0 0 3px 1px #6f9c8f;
+  animation: zenEdgeDotUp 18s ease-in-out infinite;
+}
+
+[data-theme="dark"] .zen-edge-dot {
+  background: #a8cbbf;
+  box-shadow:
+    0 0 14px 5px rgba(143, 179, 169, 0.3),
+    0 0 3px 1px #a8cbbf;
+}
+
+.zen-edge--right .zen-edge-dot {
+  animation-name: zenEdgeDotDown;
+  animation-duration: 23s;
+}
+
+/* 第二个光点：节奏更慢、更淡，与第一个错开半程 */
+.zen-edge-dot:nth-of-type(2) {
+  animation-delay: -9s;
+  animation-duration: 26s;
+  opacity: 0.75;
+}
+
+@keyframes zenEdgeDotUp {
+  0%   { top: 6%;  opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { top: 94%; opacity: 0; }
+}
+
+@keyframes zenEdgeDotDown {
+  0%   { top: 94%; opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { top: 6%;  opacity: 0; }
+}
+
+/* ---------- 窄屏隐藏 ---------- */
+@media (max-width: 1100px) {
+  .zen-edge,
+  .zen-edge-glow {
+    display: none;
+  }
+}
+
+/* ---------- 减少动效 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .zen-edge-glow,
+  .zen-edge::after,
+  .zen-edge-dot {
+    animation: none;
+  }
+
+  .zen-edge::after {
+    top: 40%;
+
+    opacity: 0.6;
+  }
+
+  .zen-edge-dot {
+    top: 30%;
+    opacity: 0.8;
+  }
+}

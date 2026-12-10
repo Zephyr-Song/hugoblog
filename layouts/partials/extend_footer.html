@@ -1,4 +1,19 @@
 {{- /*
+  两侧动态装饰的结构（样式在 static/css/zen-edge.css）。
+  纯 HTML + CSS，无脚本；aria-hidden 让读屏软件跳过这些纯装饰节点。
+*/ -}}
+<div class="zen-edge-glow zen-edge-glow--left" aria-hidden="true"></div>
+<div class="zen-edge-glow zen-edge-glow--right" aria-hidden="true"></div>
+<div class="zen-edge zen-edge--left" aria-hidden="true">
+  <span class="zen-edge-dot"></span>
+  <span class="zen-edge-dot"></span>
+</div>
+<div class="zen-edge zen-edge--right" aria-hidden="true">
+  <span class="zen-edge-dot"></span>
+  <span class="zen-edge-dot"></span>
+</div>
+
+{{- /*
   文章插画索引表（供 zen-art.js 使用）
 
   目的：让「同一篇文章」在首页/列表页/详情页拿到**同一个序号**，
