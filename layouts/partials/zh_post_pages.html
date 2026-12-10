@@ -6,7 +6,8 @@
   用法：{{ $pages := partial "zh_post_pages.html" . }}
 */ -}}
 {{- $pages := slice -}}
-{{- range site.Sites -}}
+{{- /* Hugo 0.156+ 用 hugo.Sites；site.Sites 在 0.172.0 已被移除 */ -}}
+{{- range hugo.Sites -}}
   {{- if eq .Language.Lang "zh" -}}
     {{- $pages = where .RegularPages "Type" "in" (slice "posts") -}}
   {{- end -}}
