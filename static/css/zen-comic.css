@@ -1,0 +1,439 @@
+/*!
+ * zen-comic.css — 漫画风皮肤
+ *
+ * 思路：黑白墨线 + 半调网点 + 硬阴影（无模糊），把 PaperMod 的卡片
+ * 改成「分镜格」，引用改成「对话气泡」，两侧装饰改成「集中线」。
+ *
+ * 配色：墨黑 + 纸白 + 站点主色青绿 #8fb3a9，仅在 hover / 强调处出现；
+ *       深色模式是同一套逻辑的「夜间印刷版」。
+ *
+ * 引在 zen-decor.css / zen-edge.css 之后，用于覆盖它们。
+ */
+
+/* ---------- 1. 调色板 ---------- */
+:root {
+  --theme: #fbf8f1;
+  --entry: #fffdf8;
+  --primary: #141414;
+  --secondary: #5c5a55;
+  --tertiary: #d9d2c4;
+  --content: #1f1f1f;
+  --border: #141414;
+  --radius: 4px;
+  --code-bg: #f1ecdf;
+  --code-block-bg: #1c1d21;
+
+  --comic-ink: #141414;
+  --comic-paper: #fbf8f1;
+  --comic-accent: #8fb3a9;
+  --comic-pop: #e8503a;
+  --comic-dot: rgba(20, 20, 20, 0.075);
+  --comic-shadow: 6px 6px 0 #141414;
+}
+
+:root[data-theme="dark"] {
+  --theme: #17181b;
+  --entry: #1f2024;
+  --primary: #f2efe6;
+  --secondary: #a9a79f;
+  --tertiary: #3a3b40;
+  --content: #e6e2d8;
+  --border: #f2efe6;
+  --code-bg: #22242a;
+  --code-block-bg: #101114;
+
+  --comic-ink: #f2efe6;
+  --comic-paper: #17181b;
+  --comic-accent: #a8cbbf;
+  --comic-pop: #ff6b55;
+  --comic-dot: rgba(242, 239, 230, 0.06);
+  --comic-shadow: 6px 6px 0 #000000;
+}
+
+/* ---------- 2. 纸面 + 半调网点 ---------- */
+body,
+.list {
+  background-color: var(--theme);
+  background-image: radial-gradient(var(--comic-dot) 1.2px, transparent 1.3px);
+  background-size: 14px 14px;
+  background-attachment: fixed;
+}
+
+/* ---------- 3. 顶栏 ---------- */
+.header {
+  border-bottom: 3px solid var(--comic-ink);
+  background-color: var(--theme);
+}
+
+.logo a {
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+#menu a span {
+  font-weight: 800;
+  padding: 0.15rem 0.55rem;
+  border: 2px solid transparent;
+  border-radius: 3px;
+  transition: background-color 0.12s, color 0.12s, border-color 0.12s;
+}
+
+#menu a:hover span,
+#menu a span.active {
+  background-color: var(--comic-accent);
+  color: #141414;
+  border-color: var(--comic-ink);
+}
+
+.lang-switch a {
+  font-weight: 800;
+}
+
+/* ---------- 4. 首页自我介绍：漫画标题框 ---------- */
+.home-info {
+  border: 3px solid var(--comic-ink);
+  background-color: var(--entry);
+  box-shadow: var(--comic-shadow);
+  border-radius: 4px;
+  padding: 1.4rem 1.6rem;
+  margin-bottom: 2rem;
+}
+
+.home-info .entry-header h1 {
+  display: inline-block;
+  background-color: var(--comic-ink);
+  color: var(--comic-paper);
+  padding: 0.2rem 0.9rem;
+  border-radius: 3px;
+  transform: rotate(-1.2deg);
+  box-shadow: 5px 5px 0 var(--comic-accent);
+  font-weight: 900;
+}
+
+.home-info .entry-content {
+  margin-top: 1.1rem;
+  line-height: 1.75;
+}
+
+/* ---------- 5. 文章卡片：分镜格 ---------- */
+.post-entry,
+.post-entry.zen-art-row {
+  border: 3px solid var(--comic-ink) !important;
+  background-color: var(--entry) !important;
+  box-shadow: var(--comic-shadow) !important;
+  border-radius: 4px !important;
+  padding: 1.2rem 1.4rem !important;
+  margin: 0 0 1.6rem !important;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.post-entry:hover,
+.post-entry.zen-art-row:hover {
+  transform: translate(-2px, -2px) rotate(-0.25deg) !important;
+  box-shadow: 9px 9px 0 var(--comic-ink) !important;
+}
+
+.entry-header h2,
+.post-title {
+  font-weight: 900;
+  line-height: 1.38;
+  letter-spacing: 0.01em;
+}
+
+.entry-content p {
+  line-height: 1.7;
+}
+
+/* 序号角标：改成实心墨块 */
+.zen-art-num {
+  background-color: var(--comic-ink) !important;
+  color: var(--comic-paper) !important;
+  border-radius: 3px !important;
+  font-weight: 900;
+  box-shadow: 3px 3px 0 var(--comic-accent);
+}
+
+/* 插画加墨线边框，像贴在分镜里的画 */
+.zen-art-wrap,
+.zen-single-banner {
+  border: 3px solid var(--comic-ink);
+  border-radius: 4px;
+  box-shadow: 4px 4px 0 var(--comic-ink);
+  overflow: hidden;
+}
+
+/* ---------- 6. 正文 ---------- */
+.post-content h2,
+.post-content h3,
+.post-content h4 {
+  font-weight: 900;
+  border-left: 6px solid var(--comic-accent);
+  padding-left: 0.6rem;
+}
+
+.post-content a,
+.entry-content a {
+  color: var(--content);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--comic-accent);
+}
+
+.post-content a:hover,
+.entry-content a:hover {
+  background-color: var(--comic-accent);
+  color: #141414;
+  text-decoration: none;
+}
+
+.post-content hr {
+  border: none;
+  border-top: 3px dashed var(--comic-ink);
+  margin: 2rem 0;
+}
+
+.post-content img {
+  border: 3px solid var(--comic-ink);
+  box-shadow: 4px 4px 0 var(--comic-ink);
+  border-radius: 4px;
+}
+
+/* 引用 → 对话气泡 */
+blockquote {
+  position: relative;
+  border: 3px solid var(--comic-ink) !important;
+  background-color: var(--entry) !important;
+  border-radius: 18px !important;
+  padding: 1rem 1.3rem !important;
+  margin: 1.8rem 0 !important;
+  box-shadow: 4px 4px 0 var(--comic-ink);
+  color: var(--content);
+}
+
+blockquote::after {
+  content: "";
+  position: absolute;
+  left: 34px;
+  bottom: -13px;
+  width: 18px;
+  height: 18px;
+  background-color: var(--entry);
+  border-right: 3px solid var(--comic-ink);
+  border-bottom: 3px solid var(--comic-ink);
+  transform: rotate(45deg) skew(12deg, 12deg);
+}
+
+/* ---------- 7. 代码 ---------- */
+code {
+  border: 2px solid var(--comic-ink);
+  background-color: var(--code-bg);
+  border-radius: 3px;
+  padding: 0.05em 0.35em;
+  font-size: 0.92em;
+}
+
+pre,
+.highlight pre {
+  border: 3px solid var(--comic-ink);
+  box-shadow: 5px 5px 0 var(--comic-ink);
+  border-radius: 4px;
+}
+
+.highlight {
+  border-radius: 4px;
+}
+
+/* ---------- 8. 按钮 / 表单 ---------- */
+button,
+.btn,
+.zen-more-btn,
+.copy-button {
+  border: 3px solid var(--comic-ink) !important;
+  background-color: var(--comic-accent) !important;
+  color: #141414 !important;
+  border-radius: 4px !important;
+  box-shadow: 4px 4px 0 var(--comic-ink) !important;
+  font-weight: 800;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+button:hover,
+.btn:hover,
+.zen-more-btn:hover,
+.copy-button:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 6px 6px 0 var(--comic-ink) !important;
+}
+
+button:active,
+.btn:active,
+.zen-more-btn:active,
+.copy-button:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--comic-ink) !important;
+}
+
+input,
+select,
+textarea,
+#searchInput {
+  border: 3px solid var(--comic-ink) !important;
+  border-radius: 4px !important;
+  background-color: var(--entry) !important;
+  color: var(--content) !important;
+  box-shadow: 3px 3px 0 var(--comic-ink);
+  padding: 0.45rem 0.8rem;
+}
+
+input:focus,
+textarea:focus,
+#searchInput:focus {
+  outline: none;
+  box-shadow: 5px 5px 0 var(--comic-accent);
+}
+
+/* ---------- 9. 标签 / 分页 / 面包屑 / 目录 ---------- */
+.post-tags a,
+.tags a,
+.tag-entry .entry-footer a {
+  display: inline-block;
+  border: 2px solid var(--comic-ink);
+  background-color: var(--entry);
+  box-shadow: 2px 2px 0 var(--comic-ink);
+  border-radius: 3px;
+  padding: 0.05rem 0.5rem;
+  margin: 0 0.35rem 0.4rem 0;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.post-tags a:hover,
+.tags a:hover {
+  background-color: var(--comic-accent);
+  color: #141414;
+}
+
+.pagination a {
+  border: 3px solid var(--comic-ink);
+  background-color: var(--entry);
+  box-shadow: 3px 3px 0 var(--comic-ink);
+  border-radius: 4px;
+  font-weight: 800;
+  padding: 0.3rem 0.9rem;
+}
+
+.pagination a:hover {
+  background-color: var(--comic-accent);
+  color: #141414;
+}
+
+.breadcrumbs {
+  font-weight: 700;
+}
+
+.toc {
+  border: 3px solid var(--comic-ink);
+  border-radius: 4px;
+  box-shadow: 4px 4px 0 var(--comic-ink);
+  background-color: var(--entry);
+}
+
+/* ---------- 10. 页脚 ---------- */
+.footer {
+  border-top: 3px solid var(--comic-ink);
+  background-color: var(--theme);
+  font-weight: 600;
+}
+
+/* ---------- 11. 两侧：集中线 ----------
+   覆盖 zen-edge.css 的柔光，改成从屏幕中心向外放射的细密线条，
+   这是漫画里最典型的「集中线」。左右各一块，线条方向镜像。 */
+.zen-edge-glow {
+  animation: none;
+  opacity: 1;
+  z-index: 0;
+}
+
+.zen-edge-glow--left {
+  background: repeating-conic-gradient(
+    from 180deg at 100% 50%,
+    rgba(20, 20, 20, 0.11) 0deg 0.35deg,
+    transparent 0.35deg 3.2deg
+  );
+  -webkit-mask-image: radial-gradient(ellipse 100% 60% at 100% 50%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 100% 60% at 100% 50%, #000 30%, transparent 100%);
+}
+
+.zen-edge-glow--right {
+  background: repeating-conic-gradient(
+    from 180deg at 0% 50%,
+    rgba(20, 20, 20, 0.11) 0deg 0.35deg,
+    transparent 0.35deg 3.2deg
+  );
+  -webkit-mask-image: radial-gradient(ellipse 100% 60% at 0% 50%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 100% 60% at 0% 50%, #000 30%, transparent 100%);
+}
+
+[data-theme="dark"] .zen-edge-glow--left,
+[data-theme="dark"] .zen-edge-glow--right {
+  background: repeating-conic-gradient(
+    from 180deg at 100% 50%,
+    rgba(242, 239, 230, 0.09) 0deg 0.35deg,
+    transparent 0.35deg 3.2deg
+  );
+}
+
+[data-theme="dark"] .zen-edge-glow--right {
+  background: repeating-conic-gradient(
+    from 180deg at 0% 50%,
+    rgba(242, 239, 230, 0.09) 0deg 0.35deg,
+    transparent 0.35deg 3.2deg
+  );
+}
+
+/* 竖线改成实心墨线，光点改成方块 */
+.zen-edge {
+  background: var(--comic-ink);
+  opacity: 0.35;
+}
+
+.zen-edge::after {
+  display: none;
+}
+
+.zen-edge-dot {
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 0;
+  background: var(--comic-accent);
+  border: 2px solid var(--comic-ink);
+  box-shadow: none;
+  transform: rotate(45deg);
+}
+
+/* ---------- 12. 窄屏 ---------- */
+@media (max-width: 1100px) {
+  .zen-edge,
+  .zen-edge-glow {
+    display: none;
+  }
+}
+
+/* ---------- 13. 减少动效 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .post-entry,
+  .post-entry.zen-art-row,
+  button,
+  .btn,
+  .zen-more-btn {
+    transition: none;
+  }
+
+  .post-entry:hover,
+  .post-entry.zen-art-row:hover {
+    transform: none !important;
+  }
+}
